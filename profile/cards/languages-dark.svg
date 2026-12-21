@@ -18,6 +18,7 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .s6{fill:#f0373c}
 .s7{fill:#ff5a5e}
 .an{transform-box:fill-box;transform-origin:center}
+.tmp{opacity:0}
 @keyframes a0{0%,1.00%{opacity:0;animation-timing-function:ease-out}3.92%,86.67%{opacity:1;transform:none}89.17%,100%{opacity:0}}
 .a0{animation:a0 12s infinite both}
 @keyframes a1{0%,1.50%{opacity:0;animation-timing-function:ease-out}4.42%,86.67%{opacity:1;transform:none}89.17%,100%{opacity:0}}
@@ -152,7 +153,7 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .a65{animation:a65 12s infinite both}
 @keyframes a66{0%,19.00%{opacity:0;transform:translateX(-14px);animation-timing-function:ease-out}22.33%,86.67%{opacity:1;transform:none}89.17%,100%{opacity:0;transform:translateX(-14px)}}
 .a66{animation:a66 12s infinite both}
-@media (prefers-reduced-motion:reduce){.an{animation:none!important}.sweep{display:none}}
+@media (prefers-reduced-motion:reduce){.an{animation:none!important}.sweep,.tmp{display:none}}
 </style>
 <defs><pattern id="pl" x="40" y="90" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="24" height="24" rx="4" fill="#24100F"/></pattern></defs>
 <rect x=".5" y=".5" width="629" height="379" rx="14" fill="#140A0B" stroke="#2E1A1C"/>

@@ -40,6 +40,7 @@ const aliases = years.map((y) => {
 const byYear = (await gql(`query($login:String!){ user(login:$login){ ${aliases} } }`, { login: username })).user;
 const commits = Object.values(byYear).reduce((s, v) => s + v.totalCommitContributions, 0);
 
+// public, non-fork repos: count, stars and language sizes
 let after = null, repos = 0, stars = 0;
 const langs = new Map();
 do {
@@ -60,7 +61,7 @@ do {
   after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
 } while (after);
 
-
+// description, main language and topics of the repos listed in config.json (config.json values win when set)
 const projects = {};
 for (const pr of readConfig().projects) {
   const [owner, name] = new URL(pr.url).pathname.split('/').filter(Boolean);

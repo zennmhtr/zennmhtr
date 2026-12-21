@@ -1,3 +1,6 @@
+// Local preview: node profile/preview.mjs            -> serves http://localhost:4173/profile/data/preview.html
+//                node profile/preview.mjs --inline F -> writes one self-contained HTML file F
+import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { PATHS, ROOT, esc } from './lib/util.mjs';

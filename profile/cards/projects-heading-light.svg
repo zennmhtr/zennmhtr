@@ -18,6 +18,7 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .s6{fill:#b20e13}
 .s7{fill:#9a0b10}
 .an{transform-box:fill-box;transform-origin:center}
+.tmp{opacity:0}
 @keyframes a0{0%,1.80%{opacity:0;animation-timing-function:ease-out}5.30%,84.00%{opacity:1;transform:none}87.00%,100%{opacity:0}}
 .a0{animation:a0 10s infinite both}
 @keyframes a1{0%,4.80%{opacity:0;transform:translateY(10px);animation-timing-function:ease-out}8.80%,84.00%{opacity:1;transform:none}87.00%,100%{opacity:0;transform:translateY(10px)}}
@@ -46,7 +47,7 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .a12{animation:a12 10s infinite both}
 @keyframes a13{0%,17.40%{opacity:0;transform:scale(.2);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}20.40%,84.00%{opacity:1;transform:none}87.00%,100%{opacity:0;transform:scale(.2)}}
 .a13{animation:a13 10s infinite both}
-@media (prefers-reduced-motion:reduce){.an{animation:none!important}.sweep{display:none}}
+@media (prefers-reduced-motion:reduce){.an{animation:none!important}.sweep,.tmp{display:none}}
 </style>
 <defs></defs>
 <rect x=".5" y=".5" width="1279" height="109" rx="14" fill="#FBF3EC" stroke="#EAD3CC"/>

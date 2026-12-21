@@ -36,16 +36,17 @@ export class Card {
 
   // Register a keyframe loop where the element appears at time t (seconds) and clears together with the card.
   anim(t, o = {}) {
-    const { from = 'opacity:0;transform:scale(.2)', to = 'opacity:1;transform:none', dur = 0.3, ease = 'cubic-bezier(.3,1.5,.5,1)', origin } = o;
+    const { from = 'opacity:0;transform:scale(.2)', to = 'opacity:1;transform:none', dur = 0.3, ease = 'cubic-bezier(.3,1.5,.5,1)', origin, until } = o;
     const last = this.clearAt - dur - 0.3;
     t = Math.round(Math.min(Math.max(t, 0), last) / 0.06) * 0.06;
-    const key = [t.toFixed(2), from, to, dur, ease, origin || ''].join('|');
+    const hold = until ?? this.clearAt; // `until`: clear earlier than the rest of the card (used for the random graph)
+    const key = [t.toFixed(2), from, to, dur, ease, origin || '', hold].join('|');
     let name = this.kf.get(key);
     if (!name) {
       name = 'a' + this.kf.size;
       this.kf.set(key, name);
       const p = (s) => ((s / this.D) * 100).toFixed(2);
-      this.css.push(`@keyframes ${name}{0%,${p(t)}%{${from};animation-timing-function:${ease}}${p(t + dur)}%,${p(this.clearAt)}%{${to}}${p(this.clearAt + 0.3)}%,100%{${from}}}`);
+      this.css.push(`@keyframes ${name}{0%,${p(t)}%{${from};animation-timing-function:${ease}}${p(t + dur)}%,${p(hold)}%{${to}}${p(hold + 0.3)}%,100%{${from}}}`);
       this.css.push(`.${name}{animation:${name} ${this.D}s infinite both${origin ? ';transform-origin:' + origin : ''}}`);
     }
     return 'an ' + name;
@@ -83,8 +84,9 @@ export class Card {
       `.hi{fill:${sq[4]}}`,
       ...s7.map((c, i) => `.s${i + 1}{fill:${c}}`),
       `.an{transform-box:fill-box;transform-origin:center}`,
+      `.tmp{opacity:0}`,
       ...this.css,
-      `@media (prefers-reduced-motion:reduce){.an{animation:none!important}.sweep{display:none}}`,
+      `@media (prefers-reduced-motion:reduce){.an{animation:none!important}.sweep,.tmp{display:none}}`,
     ].join('\n');
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${this.w}" height="${this.h}" viewBox="0 0 ${this.w} ${this.h}" role="img" aria-label="${esc(this.title)}">
 <title>${esc(this.title)}</title>

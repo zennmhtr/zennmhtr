@@ -27,6 +27,16 @@ function wrap(str, max, lines) {
   return out;
 }
 
+/* shared panel heading: red square, bold title, grey command (like the reference) */
+function panelHead(c, title, cmd, extra) {
+  const th = c.th, cw = 10.2;
+  c.add(c.rect(40, 32, 12, 12, 'q3', 2));
+  c.add(c.text(62, 43, title, { size: 17, weight: 700, cls: c.anim(0.1, FADE) }));
+  const x = 62 + title.length * cw + 14;
+  c.add(c.text(x, 43, cmd, { size: 14, fill: th.text2, cls: c.anim(0.2, FADE) }));
+  if (extra !== undefined) c.add(c.text(x + cmd.length * 8.4 + 14, 43, String(extra), { size: 14, fill: th.text2, cls: c.anim(0.3, FADE) }));
+}
+
 /* 1. HEADER ------------------------------------------------------------------------------ */
 export function header(c, { cfg, portrait }) {
   const th = c.th, S = th.sq;
@@ -40,88 +50,80 @@ export function header(c, { cfg, portrait }) {
     const d = Math.hypot(q - 19.5, r - 19.5) / 27.6;
     c.add(c.rect(FX + q * P, FY + r * P, SZ, SZ, `s${v} ${c.anim(0.3 + d * 2.4)}`, 2));
   }
-  // right: a random contribution graph, then the name lights up
+  // right: 9 rows of squares. A random contribution graph builds, clears, then the name lights up on empty squares.
   const name = pixelText(cfg.name), need = name.width;
-  const AX = 500, AW = 740, GY = 56, ROWS = 7;
-  const p = Math.min(32, Math.floor((AW / (need + 2)) * 10) / 10), sz = +(p * 0.84).toFixed(1);
-  const cols = Math.floor(AW / p), offC = Math.floor((cols - need) / 2), offR = 0;
-  const isName = new Set(name.cells.map(([r, q]) => `${r + offR},${q + offC}`));
+  const AX = 500, AW = 740, GY = 32, ROWS = 9;
+  const cols = need + 4, p = Math.min(32, +(AW / cols).toFixed(2)), sz = +(p * 0.82).toFixed(1), offC = 2, offR = 1;
   c.emptyGrid('pg', AX, GY, cols * p, ROWS * p, p, sz, 4);
   const rand = rng(cfg.username + '-header');
   for (let r = 0; r < ROWS; r++) for (let q = 0; q < cols; q++) {
     const v = rand();
-    let lvl = v < 0.55 ? 0 : v < 0.85 ? 1 : 2;
-    const inBox = r >= offR && r < offR + 7 && q >= offC && q < offC + need;
-    if (inBox && !isName.has(`${r},${q}`)) lvl = Math.min(lvl, 1); // keep the name readable
-    if (lvl) c.add(c.rect(AX + q * p, GY + r * p, sz, sz, `q${lvl} ${c.anim(0.4 + (q / cols) * 2.4)}`, 4));
+    const lvl = v < 0.35 ? 0 : v < 0.6 ? 1 : v < 0.8 ? 2 : v < 0.93 ? 3 : 4;
+    if (lvl) c.add(c.rect(AX + q * p, GY + r * p, sz, sz, `q${lvl} tmp ${c.anim(0.3 + (q / cols) * 1.6, { until: 3.2 })}`, 4));
   }
   const cell = ([r, q]) => [AX + (q + offC) * p, GY + (r + offR) * p];
   name.cells.forEach(([r, q]) => {
     const [x, y] = cell([r, q]);
-    c.add(c.rect(x, y, sz, sz, `hi ${c.anim(3.0 + (q / need) * 2.2)}`, 4));
+    c.add(c.rect(x, y, sz, sz, `q3 ${c.anim(3.3 + (q / need) * 2.0)}`, 4));
   });
   // soft light sweeping across the name's squares (twice per loop)
   c.defs.push(
     `<clipPath id="nc">${name.cells.map((k) => { const [x, y] = cell(k); return `<rect x="${fmt(x)}" y="${fmt(y)}" width="${sz}" height="${sz}" rx="4"/>`; }).join('')}</clipPath>`,
-    `<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${c.mode === 'dark' ? 0.75 : 0.85}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`);
-  c.add(`<g clip-path="url(#nc)"><rect class="sweep" x="${fmt(AX - 140)}" y="${GY}" width="140" height="${ROWS * p}" fill="url(#gl)"/></g>`);
+    `<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${c.mode === 'dark' ? 0.7 : 0.8}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`);
+  c.add(`<g clip-path="url(#nc)"><rect class="sweep" x="${fmt(AX - 140)}" y="${GY}" width="140" height="${fmt(ROWS * p)}" fill="url(#gl)"/></g>`);
   const pc = (s) => ((s / c.D) * 100).toFixed(2), travel = Math.round(cols * p + 140);
   const pass = (s) => `${pc(s)}%{transform:translateX(0);opacity:0}${pc(s + 0.15)}%{opacity:1}${pc(s + 2.05)}%{opacity:1}${pc(s + 2.2)}%{transform:translateX(${travel}px);opacity:0}${pc(s + 2.25)}%{transform:translateX(0);opacity:0}`;
-  c.css.push(`@keyframes sw{0%{transform:translateX(0);opacity:0}${pass(5.4)}${pass(8.0)}100%{transform:translateX(0);opacity:0}}.sweep{animation:sw ${c.D}s linear infinite both}`);
-  // role and location
-  const [r0, ...rest] = cfg.roles;
-  c.add(c.text(AX, 312, r0, { size: 30, weight: 700, cls: c.anim(3.4, RISE) }));
-  if (rest.length) c.add(c.text(AX, 346, rest.join(' · '), { size: 20, fill: th.text2, cls: c.anim(3.7, RISE) }));
-  c.add(`<g class="${c.anim(4.0, RISE)}">${c.rect(AX, 369, 12, 12, 'hi', 2)}${c.text(AX + 22, 380, cfg.location, { size: 20, fill: th.text2 })}</g>`);
+  c.css.push(`@keyframes sw{0%{transform:translateX(0);opacity:0}${pass(5.6)}${pass(8.1)}100%{transform:translateX(0);opacity:0}}.sweep{animation:sw ${c.D}s linear infinite both}`);
+  // tagline (all roles) and location, like the reference
+  const ty = Math.round(GY + ROWS * p) + 44;
+  c.add(c.text(AX, ty, cfg.roles.join(' / '), { size: 19, weight: 700, cls: c.anim(5.0, RISE) }));
+  c.add(`<g class="${c.anim(5.3, RISE)}">${c.rect(AX, ty + 21, 12, 12, 'q3', 2)}${c.text(AX + 22, ty + 32, cfg.location, { size: 15, fill: th.text2 })}</g>`);
 }
 
 /* 2. ABOUT (git log --graph) ------------------------------------------------------------- */
-const A_Y0 = 112, A_PITCH = 58;
-export const aboutHeight = (cfg) => A_Y0 + (cfg.about.length - 1) * A_PITCH + 44;
+const A_Y0 = 100, A_PITCH = 46;
+export const aboutHeight = (cfg) => A_Y0 + (cfg.about.length - 1) * A_PITCH + 40;
 export function about(c, { cfg }) {
-  const th = c.th, S = th.sq, items = cfg.about, cw = 11.4;
-  [S[1], S[2], S[3]].forEach((f, i) => c.add(`<rect x="${40 + i * 20}" y="30" width="12" height="12" rx="2" fill="${f}"/>`));
-  c.add(c.text(120, 42, `~/${cfg.username} $ git log --graph`, { size: 18, fill: th.text2 }));
+  const th = c.th, S = th.sq, items = cfg.about, cw = 10.2, NX = 56, n = items.length;
+  panelHead(c, 'about', 'git log --graph');
+  const tEnd = 0.6 + (n - 1) * 0.95;
+  if (n > 1) c.add(`<rect x="${NX - 1.5}" y="${A_Y0}" width="3" height="${(n - 1) * A_PITCH}" fill="${S[3]}" class="${c.anim(0.6, { from: 'transform:scaleY(0)', to: 'transform:none', ease: 'linear', dur: tEnd - 0.6, origin: 'center top' })}"/>`);
   items.forEach((it, i) => {
     const cy = A_Y0 + i * A_PITCH, t = 0.6 + i * 0.95, head = i === 0;
     const hash = crypto.createHash('sha1').update(it.message).digest('hex').slice(0, 7);
     const parts = [];
-    let x = 104;
-    parts.push(c.text(x, cy + 6, hash, { size: 19, fill: S[3] }));
+    let x = 90;
+    parts.push(c.text(x, cy + 6, hash, { size: 17, fill: th.text2 }));
     x += 7 * cw + 14;
     if (head) {
-      const label = '(HEAD -> main)', w = label.length * cw + 16;
-      parts.push(`<rect x="${fmt(x)}" y="${cy - 15}" width="${fmt(w)}" height="28" rx="5" fill="${S[4]}"/>`, c.text(x + 8, cy + 6, label, { size: 19, fill: th.bg }));
-      x += w + 14;
+      const label = '(HEAD -> main)';
+      parts.push(c.text(x, cy + 6, label, { size: 17, weight: 700, fill: S[3] }));
+      x += label.length * cw + 12;
     }
-    const maxChars = Math.floor((c.w - 40 - x - (it.when.length * 9.6 + 30)) / cw);
-    parts.push(c.text(x, cy + 6, trunc(it.message, maxChars), { size: 19 }), c.text(c.w - 40, cy + 6, it.when, { size: 16, fill: th.text2, anchor: 'end' }));
+    const maxChars = Math.floor((c.w - 40 - x - (it.when.length * 8.4 + 24)) / cw);
+    parts.push(c.text(x, cy + 6, trunc(it.message, maxChars), { size: 17 }), c.text(c.w - 40, cy + 6, it.when, { size: 14, fill: th.text2, anchor: 'end' }));
     c.add(`<g class="${c.anim(t, SLIDE)}">${parts.join('')}</g>`);
-    c.add(c.rect(56, cy - 8, 16, 16, `${head ? 'hi' : 'q3'} ${c.anim(t)}`, 3));
-    if (i < items.length - 1) {
-      const next = 0.6 + (i + 1) * 0.95;
-      for (let j = 0; j < 4; j++) c.add(c.rect(61.5, cy + 13 + j * 9, 5, 5, `q2 ${c.anim(t + 0.2 + j * ((next - t - 0.2) / 4))}`, 1));
-    }
+    c.add(head
+      ? c.rect(NX - 7, cy - 7, 14, 14, c.anim(t), 3, `fill="${th.bg}" stroke="${S[3]}" stroke-width="2.5"`)
+      : c.rect(NX - 7, cy - 7, 14, 14, `q3 ${c.anim(t)}`, 3));
   });
 }
 
 /* 3. STACK -------------------------------------------------------------------------------- */
-export const stackHeight = (cfg) => 84 + Math.ceil(cfg.stack.length / 8) * 150 - 20 + 36;
+const T_SIZE = 136, T_GAP = 12, T_PITCH = T_SIZE + T_GAP, T_Y0 = 76;
+export const stackHeight = (cfg) => T_Y0 + Math.ceil(cfg.stack.length / 8) * T_PITCH - T_GAP + 30;
 export function stack(c, { cfg }) {
-  const th = c.th, S = th.sq, items = cfg.stack, T = 130, PITCH = 150, X0 = (c.w - (8 * PITCH - 20)) / 2, Y0 = 84;
-  heading(c, 'Stack', `// ${items.length} tools I build with`);
-  const rows = Math.ceil(items.length / 8);
-  for (let i = 0; i < rows * 8; i++) {
-    const x = X0 + (i % 8) * PITCH, y = Y0 + Math.floor(i / 8) * PITCH;
-    if (i >= items.length) { c.add(c.rect(x, y, T, T, 'q0', 10, 'opacity=".5"')); continue; }
-    const it = items[i];
+  const th = c.th, S = th.sq, items = cfg.stack, X0 = (c.w - (8 * T_PITCH - T_GAP)) / 2;
+  panelHead(c, 'stack', 'ls ~/stack | wc -l', items.length);
+  items.forEach((it, i) => {
+    const x = X0 + (i % 8) * T_PITCH, y = T_Y0 + Math.floor(i / 8) * T_PITCH;
     const parts = [
-      c.rect(x, y, T, T, 'q0', 10, `stroke="${th.border}"`),
-      iconSvg(it, { x: x + T / 2 - 22, y: y + 26, size: 44, color: S[3], brand: true, mode: c.mode, fallback: th.text }),
-      c.text(x + T / 2, y + T - 22, it, { size: 15, anchor: 'middle' }),
+      c.rect(x, y, T_SIZE, T_SIZE, 'q0', 10, `stroke="${th.border}"`),
+      iconSvg(it, { x: x + T_SIZE / 2 - 22, y: y + 30, size: 44, color: S[3], brand: true, mode: c.mode, fallback: th.text }),
+      c.text(x + T_SIZE / 2, y + T_SIZE - 24, it, { size: 15, anchor: 'middle' }),
     ];
     c.add(`<g class="${c.anim(0.5 + i * 0.18, FLIP)}">${parts.join('')}</g>`);
-  }
+  });
 }
 
 /* 4. STATS (towers, log scale) ------------------------------------------------------------ */
