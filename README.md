@@ -6,11 +6,11 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><img src="./profile/cards/about-light.svg" alt="git log of what I am up to: TODO: what you are building now (today); TODO: what you are learning this week (this week); TODO: something you shipped last month (last month); TODO: when and how you started (2024)" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><img src="./profile/cards/about-light.svg" alt="git log of what I am up to: TODO: i'm building management system leave at TRANS TV (today); TODO: i'm learning system leave at TRANS TV (this week); TODO: i'm development system leave at TRANS TV (last month); TODO: i'm started working Internship at TRANS TV (2024)" width="100%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><img src="./profile/cards/stack-light.svg" alt="Tech stack: PHP, HTML, CSS, Javascript, Laravel, CodeIgniter, Typescript, React.js, MySQL, MongoDB, Figma" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><img src="./profile/cards/stack-light.svg" alt="Tech stack: PHP, HTML, CSS, Javascript, Laravel, CodeIgniter, Typescript, React.js, MySQL, MongoDB, Figma, Docker, Git" width="100%"></picture>
 </p>
 
 <p align="center">
