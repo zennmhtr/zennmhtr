@@ -1,0 +1,137 @@
+{
+  "username": "zennmhtr",
+  "name": "ZENN",
+  "roles": [
+    "Fullstack Developer",
+    "Fullstack Web Developer",
+    "Web Developer"
+  ],
+  "location": "Bekasi, Indonesia",
+  "photo": {
+    "path": "profile/photo.jpg",
+    "crop": {
+      "x": 0.305,
+      "y": 0.065,
+      "size": 0.55
+    },
+    "bgTolerance": 40,
+    "bgStep": 18
+  },
+  "about": [
+    {
+      "when": "today",
+      "message": "TODO: what you are building now"
+    },
+    {
+      "when": "this week",
+      "message": "TODO: what you are learning this week"
+    },
+    {
+      "when": "last month",
+      "message": "TODO: something you shipped last month"
+    },
+    {
+      "when": "2026",
+      "message": "TODO: when and how you started"
+    }
+  ],
+  "stack": [
+    "PHP",
+    "HTML",
+    "CSS",
+    "Javascript",
+    "Laravel",
+    "CodeIgniter",
+    "Typescript",
+    "React.js",
+    "MySQL",
+    "MongoDB",
+    "Figma"
+  ],
+  "projects": [
+    {
+      "name": "so-digitalisasi_dcci",
+      "url": "https://github.com/zennmhtr/so-digitalisasi_dcci",
+      "description": "",
+      "language": "",
+      "tags": []
+    },
+    {
+      "name": "attendance_intern_student",
+      "url": "https://github.com/zennmhtr/attendance_intern_student",
+      "description": "",
+      "language": "",
+      "tags": []
+    },
+    {
+      "name": "ahp_performance_assessment",
+      "url": "https://github.com/zennmhtr/ahp_performance_assessment",
+      "description": "",
+      "language": "",
+      "tags": []
+    },
+    {
+      "name": "attendance_fr_loct",
+      "url": "https://github.com/zennmhtr/attendance_fr_loct",
+      "description": "",
+      "language": "",
+      "tags": []
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/zennmhtr",
+      "handle": "@zennmhtr"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/zennmhtr",
+      "handle": "@zennmhtr"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/zennmhtr",
+      "handle": "zennmhtr"
+    },
+    {
+      "label": "Gmail",
+      "url": "mailto:zainimhtrm@gmail.com",
+      "handle": "zainimhtrm@gmail.com"
+    }
+  ],
+  "colors": {
+    "card": {
+      "light": "#FBF3EC",
+      "dark": "#140A0B"
+    },
+    "border": {
+      "light": "#EAD3CC",
+      "dark": "#2E1A1C"
+    },
+    "text": {
+      "light": "#1E0B0C",
+      "dark": "#FBF3EC"
+    },
+    "text2": {
+      "light": "#7A5E5A",
+      "dark": "#A98F8B"
+    },
+    "squares": {
+      "light": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ],
+      "dark": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ]
+    }
+  }
+}
