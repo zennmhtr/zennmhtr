@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><img src="./profile/cards/stack-light.svg" alt="Tech stack: PHP, HTML, CSS, Javascript, Laravel, CodeIgniter, Typescript, React.js, MySQL, MongoDB, Figma, Docker, Git" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><img src="./profile/cards/stack-light.svg" alt="Tech stack: PHP, HTML, CSS, Javascript, Laravel, CodeIgniter, Typescript, React.js, MySQL, MongoDB, Figma, Docker, Git, TailwindCSS, Postman" width="100%"></picture>
 </p>
 
 <p align="center">
