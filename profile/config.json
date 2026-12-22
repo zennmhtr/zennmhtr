@@ -44,12 +44,14 @@
     "CodeIgniter",
     "Typescript",
     "React.js",
+    "TailwindCSS",
     "MySQL",
     "MongoDB",
     "Figma",
-    "TailwindCSS",
     "Git",
-    "Docker"
+    "Docker",
+    "Postman",
+    "REST API"
   ],
   "projects": [
     {
