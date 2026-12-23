@@ -6,20 +6,20 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><img src="./profile/cards/about-light.svg" alt="git log of what I am up to: TODO: i'm building management system leave at TRANS TV (today); TODO: i'm learning system leave at TRANS TV (this week); TODO: i'm development system leave at TRANS TV (last month); TODO: i'm started working Internship at TRANS TV (2024)" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><img src="./profile/cards/about-light.svg" alt="git log of what I am up to: i'm building management system leave at TRANS TV (today); i'm learning about system leave at TRANS TV (this week); i'm development system leave at TRANS TV (last month); i'm started working Internship at TRANS TV (August 2026)" width="100%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><img src="./profile/cards/stack-light.svg" alt="Tech stack: PHP, HTML, CSS, Javascript, Laravel, CodeIgniter, Typescript, React.js, MySQL, MongoDB, Figma, Docker, Git, TailwindCSS, Postman" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><img src="./profile/cards/stack-light.svg" alt="Tech stack: PHP, HTML, CSS, Javascript, Laravel, CodeIgniter, Typescript, React.js, TailwindCSS, MySQL, MongoDB, Figma, Git, Docker, Postman, REST API" width="100%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><img src="./profile/cards/stats-light.svg" alt="GitHub stats (sample data): 1,280 commits, 64 pull requests, 23 issues, 31 stars, 18 repos" width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><img src="./profile/cards/languages-light.svg" alt="Top languages (sample data): JavaScript, PHP, TypeScript, CSS, HTML, Blade" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><img src="./profile/cards/stats-light.svg" alt="GitHub stats: 479 commits, 1 pull requests, 2 issues, 6 stars, 32 repos" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><img src="./profile/cards/languages-light.svg" alt="Top languages: JavaScript, HTML, PHP, CSS, Pug, SCSS" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><img src="./profile/cards/streak-light.svg" alt="Contribution graph for the last 12 months (sample data): 1,112 contributions, current streak 9 days, longest streak 11 days" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><img src="./profile/cards/streak-light.svg" alt="Contribution graph for the last 12 months: 186 contributions, current streak 2 days, longest streak 3 days" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -27,13 +27,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zennmhtr/so-digitalisasi_dcci"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg"><img src="./profile/cards/project-1-light.svg" alt="Project so-digitalisasi_dcci: No description yet." width="49%"></picture></a>
-  <a href="https://github.com/zennmhtr/attendance_intern_student"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg"><img src="./profile/cards/project-2-light.svg" alt="Project attendance_intern_student: No description yet." width="49%"></picture></a>
+  <a href="https://github.com/zennmhtr/so-digitalisasi_dcci"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg"><img src="./profile/cards/project-1-light.svg" alt="Project so-digitalisasi_dcci: SO Digitalisasi  (JavaScript; alibaba-cloud, javascript, mongodb)" width="49%"></picture></a>
+  <a href="https://github.com/zennmhtr/attendance_intern_student"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg"><img src="./profile/cards/project-2-light.svg" alt="Project attendance_intern_student: This web-based attendance system uses location detection intern student attendance. (TypeScript; gps-location, inertiajs, laravel-framework)" width="49%"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/zennmhtr/ahp_performance_assessment"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg"><img src="./profile/cards/project-3-light.svg" alt="Project ahp_performance_assessment: No description yet." width="49%"></picture></a>
-  <a href="https://github.com/zennmhtr/attendance_fr_loct"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg"><img src="./profile/cards/project-4-light.svg" alt="Project attendance_fr_loct: No description yet." width="49%"></picture></a>
+  <a href="https://github.com/zennmhtr/ahp_performance_assessment"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg"><img src="./profile/cards/project-3-light.svg" alt="Project ahp_performance_assessment: This web system designed to support structured decision-making and employee performance evaluations using the Analytic Hierarchy Process (AHP) methodelogy. (Blade; ahp, laravel-framework, performance-assessment)" width="49%"></picture></a>
+  <a href="https://github.com/zennmhtr/attendance_fr_loct"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg"><img src="./profile/cards/project-4-light.svg" alt="Project attendance_fr_loct: This web-based attendance system uses location detection and camera access systems to record employee attendance. (JavaScript; attendance-application, attendance-system, blade)" width="49%"></picture></a>
 </p>
 
 <p align="center">
