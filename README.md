@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><img src="./profile/cards/streak-light.svg" alt="Contribution graph for the last 12 months: 186 contributions, current streak 2 days, longest streak 3 days" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><img src="./profile/cards/streak-light.svg" alt="Contribution graph for the last 12 months: 186 contributions, current streak 0 days, longest streak 3 days" width="100%"></picture>
 </p>
 
 <p align="center">
