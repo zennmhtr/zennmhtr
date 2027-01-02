@@ -120,7 +120,7 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <rect x="765" y="226" width="12" height="12" rx="2" class="q3"/>
 <rect x="780" y="226" width="12" height="12" rx="2" class="q4"/>
 <text x="832" y="237" font-size="13" fill="#7A5E5A" text-anchor="end">More</text>
-<g class="an a17"><text x="900" y="76" font-size="38" font-weight="700" fill="#1E0B0C">186</text><text x="900" y="100" font-size="16" fill="#1E0B0C">Total contributions</text><text x="900" y="120" font-size="14" fill="#7A5E5A">Dec 28, 2025 - Jan 1, 2027</text></g>
+<g class="an a17"><text x="900" y="76" font-size="38" font-weight="700" fill="#1E0B0C">186</text><text x="900" y="100" font-size="16" fill="#1E0B0C">Total contributions</text><text x="900" y="120" font-size="14" fill="#7A5E5A">Dec 28, 2025 - Jan 2, 2027</text></g>
 <g class="an a18"><text x="900" y="168" font-size="38" font-weight="700" fill="#1E0B0C">0 days</text><text x="900" y="192" font-size="16" fill="#1E0B0C">Current streak</text><text x="900" y="212" font-size="14" fill="#7A5E5A">No active streak</text></g>
 <g class="an a19"><text x="900" y="260" font-size="38" font-weight="700" fill="#E1141A">3 days</text><text x="900" y="284" font-size="16" fill="#1E0B0C">Longest streak</text><text x="900" y="304" font-size="14" fill="#7A5E5A">Aug 3, 2026 - Aug 5, 2026</text></g>
 </svg>
